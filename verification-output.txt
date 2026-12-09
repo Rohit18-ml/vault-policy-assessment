@@ -1,0 +1,43 @@
+=== 0. VERIFY RESTRICTED TOKEN POLICIES ===
+Assigned policies: demo-a-reader (created with -no-default-policy; default policy omitted)
+
+=== PHASE A: ABSENT SECRETS (CREATE MUST BE DENIED) ===
+--- CHECK (EXPECT DENIAL): Create absent secret demo-a ---
+PASSED (Denied as expected): Code 403 / permission denied
+
+--- CHECK (EXPECT DENIAL): Create absent secret demo-b ---
+PASSED (Denied as expected): Code 403 / permission denied
+
+=== ROOT SETUP: SEED DUMMY SECRETS ===
+Root seeded secret/demo-a and secret/demo-b with dummy values.
+
+=== PHASE B: EXISTING SECRETS (ONLY READ demo-a PERMITTED) ===
+--- CHECK (EXPECT SUCCESS): Read existing secret demo-a ---
+PASSED (Permitted): Read demo-a succeeded (value=dummy-a)
+
+--- CHECK (EXPECT DENIAL): Read existing secret demo-b ---
+PASSED (Denied as expected): Code 403 / permission denied
+
+--- CHECK (EXPECT DENIAL): Update existing secret demo-a ---
+PASSED (Denied as expected): Code 403 / permission denied
+
+--- CHECK (EXPECT DENIAL): Update existing secret demo-b ---
+PASSED (Denied as expected): Code 403 / permission denied
+
+=== PHASE C: ACL POLICY ADMINISTRATION (ALL MUST BE DENIED) ===
+--- CHECK (EXPECT HTTP 403): List ACL policies ---
+PASSED (Denied as expected): HTTP 403 - {"errors":["1 error occurred:\n\t* permission denied\n\n"]} 
+
+--- CHECK (EXPECT HTTP 403): Read existing ACL policy (assessment-existing) ---
+PASSED (Denied as expected): HTTP 403 - {"errors":["1 error occurred:\n\t* permission denied\n\n"]} 
+
+--- CHECK (EXPECT HTTP 403): Create new ACL policy (assessment-new) ---
+PASSED (Denied as expected): HTTP 403 - {"errors":["1 error occurred:\n\t* permission denied\n\n"]} 
+
+--- CHECK (EXPECT HTTP 403): Update existing ACL policy (assessment-existing) ---
+PASSED (Denied as expected): HTTP 403 - {"errors":["1 error occurred:\n\t* permission denied\n\n"]} 
+
+--- CHECK (EXPECT HTTP 403): Delete existing ACL policy (assessment-existing) ---
+PASSED (Denied as expected): HTTP 403 - {"errors":["1 error occurred:\n\t* permission denied\n\n"]} 
+
+=== ALL PERMISSION CHECKS PASSED SUCCESSFULLY ===
